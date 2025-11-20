@@ -1,0 +1,17 @@
+<mvc:View
+    controllerName="ptmwmassaction.controller.AbsenceAttendance"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:ui="sap.ui.table"
+>
+    <Page
+        id="pageAbsAtten"
+        title="Absences Attendances"
+        titleAlignment="Center"
+        titleLevel="H3"
+        backgroundDesign="Solid"
+    >
+        <content/>
+        </Page>
+    </mvc:View>

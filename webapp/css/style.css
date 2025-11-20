@@ -1,0 +1,54 @@
+.frozenColumnGray {
+  color: rgb(22, 139, 249) !important;
+  font-weight: bold
+}
+
+.columnHeaderBold {
+  color: rgb(5, 76, 206) !important;  /* White text for contrast */       /* Grayed text */
+  font-weight: 100 !important;
+}
+
+.customTableTitleColor .sapUiTableHdrTitle {
+  color: rgb(5, 184, 85) !important; /* or use hex: #ff0000 */
+  font-weight: 100;     /* optional */
+}
+
+.tableTitleText {
+  color: rgb(5, 184, 85) !important; /* or use hex: #ff0000 */
+  font-weight: 100;
+  font-size: 1.5rem;
+}
+
+.pageTitleBackground {
+  background-color: rgba(57, 56, 56, 0.073) !important;
+  color: rgb(18, 18, 19) !important; /* optional: to make text readable */
+  padding: 0.5rem;          /* optional: for spacing */
+        /* optional: for style */
+}
+
+.redText {
+  color: red !important;
+  font-weight: bold !important;
+  font-size: 0.8rem !important;
+  
+}
+
+.textDefault {
+  color: black;
+}
+
+.customSwitchWidth {
+  transform: scale(1.1);   /* 1.5x bigger */
+  transform-origin: center; /* Align scaling */
+}
+
+.customSwitchWidth.sapMSwtLabel {
+    font-size: 0.7rem;   /* increase ON/OFF label size */
+}
+
+.customSelectAll {
+    margin-left: 0 !important;       /* push to extreme left */
+    padding-left: 0 !important;
+    position: relative;
+    top: 2px;  /* fine-tune vertical alignment */
+}

@@ -1,0 +1,216 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "ptmwmassaction",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.17.3",
+      "toolsId": "cd6ff0ff-312b-4550-ac14-5566c7229156"
+    },
+    "dataSources": {
+      "ZTM_MASS_APPROVAL_SRV": {
+        "uri": "/sap/opu/odata/sap/ZTM_MASS_APPROVAL_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "zptmw-report": {
+          "semanticObject": "zptmw",
+          "action": "report",
+          "title": "{{zptmw-report.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "ptmwmassaction.i18n.i18n"
+        }
+      },
+      "": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "InlineRepeat",
+          "useBatch": false
+        },
+        "dataSource": "ZTM_MASS_APPROVAL_SRV",
+        "preload": true
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "ptmwmassaction.view",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "TargetEmployeeList",
+          "pattern": ":?query:",
+          "target": ["TargetEmployeeList"]
+        },
+        {
+          "name": "TargetStandby",
+          "pattern": "Standby",
+          "target": ["TargetStandby"]
+        },
+        {
+          "name": "TargetSubstitution",
+          "pattern": "Substitution",
+          "target": ["TargetSubstitution"]
+        },
+        {
+          "name": "TargetPlannedOT",
+          "pattern": "PlannedOT",
+          "target": ["TargetPlannedOT"]
+        },
+        {
+          "name": "TargetAbsenceAttendance",
+          "pattern": "AbsenceAttendance",
+          "target": ["TargetAbsenceAttendance"]
+        },
+        {
+          "name": "TargetAutoAWOP",
+          "pattern": "AutoAWOP",
+          "target": ["TargetAutoAWOP"]
+        },
+        {
+          "name": "TargetAutoShortTime",
+          "pattern": "AutoShortTime",
+          "target": ["TargetAutoShortTime"]
+        },
+        {
+          "name": "TargetUnschOT",
+          "pattern": "UnscheduledOT",
+          "target": ["TargetUnschOT"]
+        }
+      ],
+      "targets": {
+        "TargetEmployeeList": {
+          "id": "EmployeeList",
+          "name": "EmployeeList",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false
+        },
+        "TargetStandby": {
+          "id": "Standby",
+          "name": "Standby",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false
+        },
+        "TargetSubstitution": {
+          "id": "Substitution",
+          "name": "Substitution",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false
+        },
+        "TargetPlannedOT": {
+          "id": "PlannedOT",
+          "name": "PlannedOT",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false
+        },
+        "TargetAbsenceAttendance": {
+          "id": "AbsenceAttendance",
+          "name": "AbsenceAttendance",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false
+        },
+        "TargetAutoAWOP": {
+          "id": "AutoAWOP",
+          "name": "AutoAWOP",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false
+        },
+        "TargetAutoShortTime": {
+          "id": "AutoShortTime",
+          "name": "AutoShortTime",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false
+        },
+        "TargetUnschOT": {
+          "id": "UnscheduledOT",
+          "name": "UnscheduledOT",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "ptmwmassaction.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

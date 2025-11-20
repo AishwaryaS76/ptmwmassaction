@@ -1,0 +1,78 @@
+<mvc:View
+    controllerName="ptmwmassaction.controller.PlannedOT"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    height="100%"
+    xmlns:core="sap.ui.core"
+    xmlns:ui="sap.ui.table"
+>
+    <m:Page
+        enableScrolling="true"
+        class="sapUiContentPadding"
+    >
+        <m:customHeader>
+        <m:Bar>
+        <m:contentMiddle>
+            <m:Title text="Planned Overtime" class="pageTitleBackground"  width="100%"/>
+        </m:contentMiddle>
+        </m:Bar>
+        </m:customHeader>
+
+        <m:content>
+            <Panel headerText="Period Selection"  width="auto" height="auto">
+                <content>
+                <core:Fragment
+                    fragmentName="ptmwmassaction.view.DateRangeFilter"
+                    type="XML"/>
+                <!-- <ScrollContainer>
+                <content>  -->
+                <!-- <ScrollContainer horizontal="true" vertical="false" height="auto"> -->
+               <ScrollContainer horizontal="true" vertical="false" height="auto">
+
+                    <ui:Table                 
+                    id="PlannedOTable"
+                    width="auto"
+                    rowsUpdated="tableRowsUpdated"
+                     rows="{path: 'PlannedOTModel>/', templateShareable: false}"
+                    selectionMode="None"
+                   />
+
+                </ScrollContainer> 
+            </content>
+            </Panel>
+            <m:ToolbarSpacer />
+        </m:content>
+        <m:footer>
+            <m:OverflowToolbar>
+                <m:Bar>
+                    <m:contentLeft>
+                        <m:Button
+                            id="idPTErrorMessages"
+                            text="{= ${message>/}.length}"
+                            visible="{= ${message>/}.length > 0 ? true : false}"
+                            type="Reject"
+                            icon="sap-icon://alert"
+                            press=".onMessagePopoverPress"
+                        />
+                        <m:ToolbarSpacer />
+                    </m:contentLeft>
+                    <m:contentRight>
+                        <m:Button
+                            text="Back"
+                            icon="sap-icon://nav-back"
+                            type="Emphasized"
+                            press=".onBackPress"
+                        />
+                        <m:Button
+                            text="Confirm"
+                            icon="sap-icon://save"
+                            type="Emphasized"
+                            press=".onSavePress"
+                        />
+                    </m:contentRight>
+                </m:Bar>
+            </m:OverflowToolbar>
+        </m:footer>
+    </m:Page>
+</mvc:View>

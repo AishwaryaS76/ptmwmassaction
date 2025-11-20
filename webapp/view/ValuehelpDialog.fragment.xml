@@ -1,0 +1,80 @@
+<!-- <core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <TableSelectDialog
+        id="valueHelpDialog"
+        title="Select Value"
+        search=".onValueHelpSearch"
+        confirm=".onValueHelpConfirm"
+        cancel=".onValueHelpClose"
+        contentHeight="50%"
+        contentWidth="50%"
+        growingThreshold="20"
+        selectionChange="onVHSelectionChange"
+		growing="true"
+		multiSelect="true"
+        rememberSelections="true"
+        items="{VHModel>/items}">
+        <columns>
+            <Column width="12em">
+                <header>
+                    <Text text="Key" />
+                </header>
+            </Column>
+            <Column>
+                <header>
+                    <Text text="Description" />
+                </header>
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem>
+                <cells>
+                    <Text text="{VHModel>Key}" />
+                    <Text text="{VHModel>Description}" />
+                </cells>
+            </ColumnListItem>
+        </items>
+    </TableSelectDialog>
+    
+</core:FragmentDefinition> -->
+<core:FragmentDefinition
+	xmlns="sap.ui.comp.valuehelpdialog"
+	xmlns:m="sap.m"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:core="sap.ui.core">
+	<ValueHelpDialog
+		title="Search"
+		ok=".onValueHelpOkPress"
+		cancel=".onValueHelpCancelPress"
+		afterClose=".onValueHelpAfterClose"
+		supportRanges="true"
+		key="Key"
+		descriptionKey="Description">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search=".onVHFilterBarSearch" isRunningInValueHelpDialog="true">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem
+						groupName="__$INTERNAL$"
+						name="Key"
+						label="Key"
+						visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="Key" />
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem
+						groupName="__$INTERNAL$"
+						name="Description"
+						label="Description"
+						visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="Description" />
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

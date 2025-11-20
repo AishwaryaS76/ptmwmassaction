@@ -1,0 +1,28 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+    controllerName="ptmwmassaction.controller.Substitution"
+>
+    <Dialog id="dialog" title="Substitution" titleAlignment="Center" 
+        type="Message"  contentHeight="60%" contentWidth="20%">
+        <content>
+            <Table id="WorkScheduleTable" items="{WorkScheduleData>/results}" 
+            mode="SingleSelectMaster" 
+            selectionChange="onTableSelectionChange">
+                <columns>
+                    <Column><Text text="DWS"/></Column>
+                    <Column><Text text="Shift Timing"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells><Text text="{WorkScheduleData>Tprog}"/></cells>
+                        <cells><Text text="{WorkScheduleData>SubsValue}"/></cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <buttons>
+            <Button text="Close" press="onCloseDialog" type="Emphasized"/>
+        </buttons>
+    </Dialog>
+</c:FragmentDefinition>

@@ -1,0 +1,268 @@
+<mvc:View
+    controllerName="ptmwmassaction.controller.EmployeeList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:fb="sap.ui.comp.filterbar"
+    core:require="{Formatter: 'ptmwmassaction/model/formatter'}"
+    >
+    <Page
+        id="page"
+        title="{i18n>title}"
+        titleAlignment="Center"
+        titleLevel="H3"
+        backgroundDesign="Solid">
+
+    <customHeader>
+    <Bar>
+      <contentMiddle>
+        <Title text="Employee List" class="pageTitleBackground"  width="100%"/>
+      </contentMiddle>
+    </Bar>
+  </customHeader>
+
+        <content>
+            <!-- Filter Bar -->
+            
+            <fb:FilterBar
+                id="filterBar"
+                reset=".onFilterReset"
+                search=".onFilterSearch"
+                showRestoreButton="true">
+                <fb:filterGroupItems>
+                    <fb:FilterGroupItem
+                        name="Pernr"
+                        label="Employee No"
+                        groupName="employeeFilters"
+                        visibleInFilterBar="true"
+                           id="idFilterGroupItem2">
+                        <fb:control>
+                            <Input
+                                id="empIdFilter"
+                                name="empIdFilter"
+                                placeholder="Pernr"
+                                showValueHelp="true"
+                                valueHelpRequest=".onValueHelpRequest"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    <fb:FilterGroupItem
+                        id="idFilterGroupItem1"
+                        name="EmplName"
+                        label="Employee Name"
+                        groupName="employeeFilters"
+                        visible="false"
+                        visibleInFilterBar="false">
+                        <fb:control>
+                            <Input
+                                id="empNameFilter"
+                                name="empNameFilter"
+                                placeholder="Employee Name"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                     <fb:FilterGroupItem
+                        id="idFilterGroupItem3"
+                        name="OrgUnit"
+                        label="Org Unit"
+                        groupName="employeeFilters"
+                        visibleInFilterBar="true">
+                        <fb:control>
+                            <Input
+                                id="orgFilter"
+                                name="orgFilter"
+                                placeholder="Organization"
+                                showValueHelp="true"
+                                valueHelpRequest=".onValueHelpRequest"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                     <fb:FilterGroupItem
+                        id="idFilterGroupItem4"
+                        name="Personnel Area"
+                        label="Personnel Area"
+                        groupName="employeeFilters"
+                        visibleInFilterBar="true">
+                        <fb:control>
+                            <Input
+                                id="paFilter"
+                                name="paFilter"
+                                placeholder="Personnel Area"
+                                showValueHelp="true"
+                                valueHelpRequest=".onValueHelpRequest"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    
+                    
+                <fb:FilterGroupItem
+                        id="idFilterGroupItem5"
+                        name="Payroll Area"
+                        label="Payroll Area"
+                        groupName="employeeFilters"
+                        visibleInFilterBar="true">
+                        <fb:control>
+                            <Input
+                                id="payareaFilter"
+                                name="payareaFilter"
+                                placeholder="Payroll Area"
+                                showValueHelp="true"
+                                valueHelpRequest=".onValueHelpRequest"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    
+                    <fb:FilterGroupItem
+                        id="idFilterGroupItem6"
+                        name="Employee Group"
+                        label="Employee Group"
+                        groupName="employeeFilters"
+                        visibleInFilterBar="false">
+                        <fb:control>
+                            <Input
+                                id="empgroupFilter"
+                                name="empgroupFilter"
+                                placeholder="Employee Group"
+                                showValueHelp="true"
+                                valueHelpRequest=".onValueHelpRequest"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                     <fb:FilterGroupItem
+                        id="idFilterGroupItem7"
+                        name="Job"
+                        label="Job"
+                        groupName="employeeFilters"
+                        visibleInFilterBar="false">
+                        <fb:control>
+                            <Input
+                                id="jobFilter"
+                                name="jobFilter"
+                                placeholder="Job Number"
+                                showValueHelp="true"
+                                valueHelpRequest=".onValueHelpRequest"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                      <fb:FilterGroupItem
+                        id="idFilterGroupItem8"
+                        name="Personnel SubArea"
+                        label="Personnel SubArea"
+                        groupName="employeeFilters"
+                        visibleInFilterBar="false">
+                        <fb:control>
+                            <Input
+                                id="psubFilter"
+                                name="psubFilter"
+                                placeholder="Personnel SubArea"
+                                 showValueHelp="true"
+                                valueHelpRequest=".onValueHelpRequest"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                     <fb:FilterGroupItem
+                        id="idFilterGroupItem9"
+                        name="Locked"
+                        label="Payroll Not Locked"
+                        groupName="lockedempFilters"
+                        visibleInFilterBar="true">
+                        <fb:control>
+                            <!-- <CheckBox
+                                id="lockedEmpFilter"
+                                name="lockedEmpFilter"
+                               /> -->
+                               <Switch id="idSwitch" state="false" customTextOn="Yes" 
+                               customTextOff="No" change=".onFilterSearch" class="customSwitchWidth">
+                                
+                               </Switch>
+                        </fb:control>
+                    </fb:FilterGroupItem>                     
+                </fb:filterGroupItems>                  
+            </fb:FilterBar>
+
+            <!-- Employee Table -->
+            <Table id="employeeTable" mode="MultiSelect" selectionChange=".onSelectionChange"
+                items="{
+					path: '/EMPLOYEE_LISTSet'				
+				}"
+                growing="true"
+                growingThreshold="25000"
+                sticky="HeaderToolbar,ColumnHeaders"
+                >
+                <headerToolbar>
+                    <OverflowToolbar class="customSelectAll">
+                    <CheckBox id="cbEmployees"
+                     select="onSelectAllCheckBoxSelect" 
+                     tooltip="Select All"/>
+                    <Title text="{i18n>employeesTitle}"/>
+                    <ToolbarSpacer />
+                        <Button
+                            id="btnStandby"
+                            type="Ghost"
+                            text="{i18n>standBy}"
+                            press="onPressStandby"
+                            enabled="{ui>/hasSelection}"
+                            icon="sap-icon://employee"/>
+                        <Button
+                            id="btnSubstitution"
+                            type="Ghost"
+                            text="{i18n>substitution}"
+                            press=".onPressSubstitution"
+                            icon="sap-icon://group"/>
+                        <Button
+                            id="btnOvertime"
+                            type="Ghost"
+                            text="{i18n>overtime}"
+                            press=".onPressPlannedOT"
+                            icon="sap-icon://time-overtime"/>
+                         <Button
+                            id="btnUnSchOvertime"
+                            type="Ghost"
+                            text="{i18n>unschovertime}"
+                            press=".onPressUnschOT"
+                            icon="sap-icon://money-bills"/>
+                        <Button
+                            id="btnAbsenceAttendance"
+                            type="Ghost"
+                            text="{i18n>absenceattendance}"
+                            press=".onPressAbsAtten"
+                            icon="sap-icon://appointment-2"/>
+                        <Button
+                            id="btnTimeEval"
+                            type="Ghost"
+                            text="Time Evaluation"
+                            press="onPressTimeEval"
+                            enabled="{ui>/hasSelection}"
+                            icon="sap-icon://history"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column> <Text text="{i18n>empIdColumn}" /> </Column>
+                    <Column> <Text text="{i18n>empNameColumn}"/> </Column>
+                    <Column> <Text text="{i18n>orgColumn}"/> </Column>
+                    <Column> <Text text="{i18n>positionColumn}"/> </Column>
+                    <Column> <Text text="{i18n>empType}"/> </Column>
+                    <Column> <Text text="{i18n>personnelArea}"/></Column>
+                    <Column> <Text text="{i18n>payrollArea}" /> </Column>
+                    <Column> <Text text="{i18n>eeGroup}"/> </Column>
+                    <Column> <Text text="{i18n>job}"/> </Column>
+                    <Column> <Text text="Pers. SubArea"/> </Column>
+                    <Column> <Text text="Status" /> </Column>
+                </columns>
+                <items>
+                    <!-- <ColumnListItem type="Navigation" press=".onItemPress"> -->
+                    <ColumnListItem id="cli1">
+                        <cells>
+                            <Text id="col11" text="{Pernr}" />
+                            <Text id="col21" text="{EmplName}"/>
+                            <Text id="col41" text="{Orgeh}"/>
+                            <Text id="col31" text="{Plans}"/>
+                            <Text id="col51" text="{EmpType}"/>
+                            <Text id="col61" text="{Werks}"/>
+                            <Text id="col71" text="{Abkrs}"/>
+                            <Text id="col72" text="{Persg}"/>
+                            <Text id="col81" text="{Stell}"/>
+                            <Text id="col91" text="{Btrtl}"/>
+                            <Text id="col101" text="{
+                                path: 'LockText', 
+                                formatter: 'ptmwmassaction.controller.EmployeeList.prototype.Myformatter.setTextColorStatus'
+                                }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

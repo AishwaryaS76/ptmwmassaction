@@ -1,0 +1,73 @@
+<!-- fragments/F4HelpDialog.fragment.xml -->
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+
+    <Dialog 
+        id="plannedOTDialog"
+        title="Confirm"
+        contentWidth="800px"
+        contentHeight="auto">
+        
+        <l:VerticalLayout width="100%">
+            <!-- Selection Table -->
+            <Table
+                id="helpTable"
+                width="100%"
+                mode="None"
+                items="{plannedOTDialogModel>/items}">
+                
+                <columns>
+                    <Column width="10rem">
+                        <header>
+                            <Label text="Emp No"/>
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                            <Label text="Emp Name"/>
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                            <Label text="Date"/>
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                            <Label text="Scheduled OT"/>
+                        </header>
+                    </Column>
+                    <Column width="20rem">
+                        <header>
+                            <Label text="Reason" required="true"/>
+                        </header>
+                    </Column>
+                </columns>
+                
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{plannedOTDialogModel>Pernr}"/>
+                            <Text text="{plannedOTDialogModel>EmplName}"/>
+                            <Text text="{plannedOTDialogModel>Date}"/>
+                            <Text text="{plannedOTDialogModel>Anzhl}"/>
+                            <Input value="{plannedOTDialogModel>Reason}" id="reasonField" name="{plannedOTDialogModel>CellId}" valueStateText="This field is mandatory"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </l:VerticalLayout>
+        
+        <buttons>
+            <Button 
+                text="Save" 
+                type="Emphasized" 
+                press=".onConfirm"/>
+            <Button 
+                text="Cancel" 
+                press=".onCloseDialog"/>
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

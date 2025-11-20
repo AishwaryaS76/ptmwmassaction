@@ -1,0 +1,45 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+    controllerName="ptmwmassaction.controller.AutoShortTime"
+>
+    <Dialog id="idDialog" title="Attedance or Absence Type" titleAlignment="Center" 
+        type="Message"  contentHeight="30%" contentWidth="20%"
+        initialFocus="btnCancel">
+        <content>
+            <Table id="AbsenceTypeTable" items="{AbsenceTypeData>/results}" 
+            mode="SingleSelectMaster" 
+            selectionChange="onTableSelectionChange">
+                <columns>
+                    <Column><Text text="A/A Type"/></Column>
+                    <Column><Text text="Att/abs. Type Text"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells><Text text="{AbsenceTypeData>Subty}"/></cells>
+                        <cells><Text text="{AbsenceTypeData>Atext}"/></cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <buttons>
+            <Button text="Cancel" press="onCloseDialog" type="Emphasized" id="btnCancel"/>
+        </buttons>
+    </Dialog>
+</c:FragmentDefinition>
+
+<!-- <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+<SelectDialog
+  id="valueHelpDialog"
+  title="Select Product"
+  search="onValueHelpSearch"
+  liveChange="onValueHelpLiveChange"
+  confirm="onValueHelpDialogClose"
+  cancel="onValueHelpDialogClose"
+  items="{/LeaveTextSet}">
+  <StandardListItem
+    title="{Atext}"
+    description="{Subty}"
+    type="Active" />
+</SelectDialog>
+</core:FragmentDefinition> -->

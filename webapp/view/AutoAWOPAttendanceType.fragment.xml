@@ -1,0 +1,29 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+    controllerName="ptmwmassaction.controller.AutoAWOP"
+>
+    <Dialog id="idAttDialog" title="Attedance Type" titleAlignment="Center" 
+        type="Message"  contentHeight="30%" contentWidth="20%"
+        initialFocus="btnCancel">
+        <content>
+            <Table items="{AWOPAttendanceModel>/results}" 
+            mode="SingleSelectMaster" 
+            selectionChange="onAttTableSelectionChange">
+                <columns>
+                    <Column><Text text="Attendance Code"/></Column>
+                    <Column><Text text="Attendance Type Text"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active" press="onInput2Select">
+                        <cells><Text text="{AWOPAttendanceModel>Subty}"/></cells>
+                        <cells><Text text="{AWOPAttendanceModel>Atext}"/></cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <buttons>
+            <Button text="Cancel" press="onClosepDialog" type="Ghost"/>
+        </buttons>
+    </Dialog>
+</c:FragmentDefinition>

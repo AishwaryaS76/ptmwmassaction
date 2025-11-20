@@ -1,0 +1,28 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+    controllerName="ptmwmassaction.controller.AutoAWOP">
+    <Dialog title="Absence Type" titleAlignment="Center" 
+        type="Message"  contentHeight="30%" contentWidth="20%"
+        initialFocus="btnCancel">
+        <content>
+        <Table items="{AWOPAbsenseModel>/results}" 
+            mode="SingleSelectMaster" 
+            itemPress="onAbbTableSelectionChange">
+                <columns>
+                    <Column><Text text="Absense Code"/></Column>
+                    <Column><Text text="Absense Type Text"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active" press="onInput1Select">
+                        <cells><Text text="{AWOPAbsenseModel>Subty}"/></cells>
+                        <cells><Text text="{AWOPAbsenseModel>Atext}"/></cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            </content>
+        <buttons>
+            <Button text="Cancel" press="onCloseaDialog" type="Ghost"/>
+        </buttons>
+    </Dialog>
+</c:FragmentDefinition>

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: ptmwmassaction
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        ignoreCertError: true
+        target:
+          url: https://zawtbsrv9114.anyaccess.net:8100/
+          client: '110'
+        app:
+          name: ZPTMWAPP
+          package: Z_FIORI
+          transport: G4DK905812
+        exclude:
+          - /test/
